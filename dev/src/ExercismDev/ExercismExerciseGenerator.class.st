@@ -37,8 +37,8 @@ Class {
 
 { #category : 'examples' }
 ExercismExerciseGenerator class >> convertLegacyTagsToPackages [
-	ExercismManager legacyExercismPackage classTags
-		do: [ :t | t promoteAsExercismRPackage ]
+
+	ExercismManager legacyExercismPackage classTags do: [ :t | t promoteAsExercismPackage ]
 ]
 
 { #category : 'examples' }

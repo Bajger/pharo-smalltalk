@@ -96,21 +96,16 @@ BaselineOfExercism >> setExercismLogo [
 { #category : 'baselines' }
 BaselineOfExercism >> setUpDependencies: spec [
 
-	spec 
-		baseline: 'OSSubprocess'
- 		with: [spec repository: 'github://pharo-contributions/OSSubprocess:master/repository'].
-	
-	spec 
-		baseline: 'OSWinSubprocess'
- 		with: [spec repository: 'github://pharo-contributions/OSWinSubprocess:master/repository'].
-					
-	spec
-    	baseline: 'Mocketry'
-    	with: [ spec repository: 'github://dionisiydk/Mocketry:v7.0.x' ].
-	
-	spec
-    	baseline: 'Ring2'
-    	with: [ spec repository: 'github://pavel-krivanek/Ring2'; loads: #(calypso)].
+	spec baseline: 'OSSubprocess' with: [ spec repository: 'github://pharo-contributions/OSSubprocess:master/repository' ].
+
+	spec baseline: 'OSWinSubprocess' with: [ spec repository: 'github://pharo-contributions/OSWinSubprocess:master/repository' ].
+
+	spec baseline: 'Mocketry' with: [ spec repository: 'github://dionisiydk/Mocketry:master' ].
+
+	spec baseline: 'Ring2' with: [
+			spec
+				repository: 'github://pavel-krivanek/Ring2';
+				loads: #( calypso ) ]
 ]
 
 { #category : 'baselines' }

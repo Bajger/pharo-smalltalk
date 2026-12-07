@@ -101,6 +101,10 @@ BaselineOfExercism >> setUpDependencies: spec [
 	spec baseline: 'OSWinSubprocess' with: [ spec repository: 'github://pharo-contributions/OSWinSubprocess:master/repository' ].
 
 	spec baseline: 'Mocketry' with: [ spec repository: 'github://dionisiydk/Mocketry:master' ].
+	
+	spec   
+    baseline: 'ContainersArray2D' 
+    with: [ spec repository: 'github://pharo-containers/Containers-Array2D:v1.0.0/' ].
 
 	spec baseline: 'Ring2' with: [
 			spec
@@ -110,7 +114,7 @@ BaselineOfExercism >> setUpDependencies: spec [
 
 { #category : 'baselines' }
 BaselineOfExercism >> setUpExercisesFor: spec [
-	self class exercisePackageNames, self class exerciseTestPackageNames 
-		do:
-			[ :name | spec package: name with: [ spec requires: #('ExercismTools') ] ]
+
+	self class exercisePackageNames , self class exerciseTestPackageNames do: [ :name |
+		spec package: name with: [ spec requires: #( 'ExercismTools' 'ContainersArray2D') ] ]
 ]

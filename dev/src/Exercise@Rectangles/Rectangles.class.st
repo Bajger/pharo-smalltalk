@@ -14,13 +14,13 @@ Class {
 { #category : 'helper' }
 Rectangles >> getAllRectangleCornersIn: matrix [
 
-	| result |
-	result := OrderedCollection new.
-	matrix withIndexDo: [ :row :r |
-		row withIndexDo: [ :value :c |
-			value = $+ ifTrue: [ result add: r @ c ] ] ].
-	^ result
+	^ (1 to: matrix size) flatCollect: [ :r |
 
+		| row |
+		row := matrix at: r.
+		(1 to: row size)
+			select: [ :c | (row at: c) = $+ ]
+			thenCollect: [ :c | r @ c ] ]
 ]
 
 { #category : 'helper' }

@@ -96,19 +96,6 @@ ExercismExerciseGenerator >> canOverwriteExisting [
 ]
 
 { #category : 'internal' }
-ExercismExerciseGenerator >> compile: src for: aClass selector: aSelector protocol: aName [
-	
-	"compiles method even with undeclared globals (solution class)"
-	aClass compile: src.
-
-	"categorize compiled method to proper protocol"
-	aClass 
-		addAndClassifySelector: aSelector
-		withMethod: (aClass compiledMethodAt: aSelector)
-		inProtocol: aName
-]
-
-{ #category : 'internal' }
 ExercismExerciseGenerator >> defaultPackageName [
 	^ 'ExercismWIP'
 ]
@@ -117,9 +104,9 @@ ExercismExerciseGenerator >> defaultPackageName [
 ExercismExerciseGenerator >> ensureCreateExerciseWIPPackage [
 	
 	"WIP package with exercises"
-	(RPackageOrganizer default
+	(PackageOrganizer default
 		includesPackageNamed: self defaultPackageName)
-			ifFalse: [ RPackageOrganizer default createPackageNamed: self defaultPackageName ]
+			ifFalse: [ PackageOrganizer default createPackageNamed: self defaultPackageName ]
 ]
 
 { #category : 'accessing' }
@@ -237,7 +224,7 @@ ExercismExerciseGenerator >> generateExerciseTitleFor: testClass [
 			<< ('^ ''{1}''' format: {self exerciseTitleString}) 
 	].
 	
-	self compile: source for: testClass class selector: #exerciseTitle protocol: 'config'
+	testClass class compile: source classified: 'config'
 ]
 
 { #category : 'generation' }
@@ -291,8 +278,7 @@ ExercismExerciseGenerator >> generateSetupFor: testClass [
 			tab; << self exerciseVariableName; << ' := '; << self testNameCamelCased; << ' new'.
 	].
 
-	self compile: src for: testClass selector: #setUp protocol: 'running'
-		
+	testClass compile: src classified: 'running'
 ]
 
 { #category : 'generation' }
@@ -336,8 +322,7 @@ ExercismExerciseGenerator >> generateUUIDMethodFor: testClass [
 			<< '"Answer a unique id for this exercise"'; cr; tab;
 			<< ('^''{1}''' format: {self nextUUID printString}) 
 	].
-	
-	self compile: source for: testClass class selector: #uuid protocol: 'config'
+	testClass class compile: source classified: 'config'.
 ]
 
 { #category : 'generation' }
@@ -350,9 +335,7 @@ ExercismExerciseGenerator >> generateVersionMethodFor: testClass [
 			<< ('"Generated from specification: {1}"' format: {Date today}); cr; tab;
 			<< ('^''{1}''' format: {self versionString})
 	].
-	
-	self compile: source for: testClass class selector: #version protocol: 'config'
-		
+	testClass class compile: source classified: 'config'		
 ]
 
 { #category : 'generation' }
@@ -534,11 +517,9 @@ ExercismExerciseGenerator >> updateTests [
 									s
 										cr;
 										nextPutAll: l ] ].
-					self
-						compile: newSrc
-						for: c
-						selector: cm selector
-						protocol: 'running' ] ]
+								
+					c compile: newSrc classified: 'running'. 
+			] ]
 ]
 
 { #category : 'internal' }

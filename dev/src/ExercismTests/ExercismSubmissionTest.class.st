@@ -105,7 +105,7 @@ ExercismSubmissionTest class >> prepareMockPackageWithDependentClasses [
 	bClass compile: 'mockMethod ^ CMock mockMethod'.
 	cClass compile: 'mockMethod ^ ''Call from class: '', self class name'.
 
-	aPackage := RPackageOrganizer default packageNamed: 'Exercise@DependencyMock'.
+	aPackage := PackageOrganizer default packageNamed: 'Exercise@DependencyMock'.
 	^ TonelWriter new toSTON: aPackage snapshot.
 ]
 
@@ -153,7 +153,7 @@ ExercismSubmissionTest >> prepareMockContentData [
 { #category : 'running' }
 ExercismSubmissionTest >> tearDown [ 
 	|aPackage|
-	aPackage := RPackageOrganizer default packageNamed: 'Exercise@DependencyMock' ifAbsent: [nil].
+	aPackage := PackageOrganizer default packageNamed: 'Exercise@DependencyMock' ifAbsent: [nil].
 	aPackage ifNotNil: [ aPackage removeFromSystem].
 	super tearDown
 ]
@@ -235,7 +235,7 @@ ExercismSubmissionTest >> testLoadingDependentClasses [
 
 	"this will effectively load dependent classes"
 	exercismSubmission installDefinitionsFromSnapshot.
-	loadedPackage := RPackageOrganizer default packageNamed: #'Exercise@DependencyMock' ifAbsent: [nil].
+	loadedPackage := PackageOrganizer default packageNamed: #'Exercise@DependencyMock' ifAbsent: [nil].
 	self deny: loadedPackage isNil.
 	self assert: (loadedPackage includesClassNamed: #AMock).
 	self assert: (loadedPackage includesClassNamed: #BMock).
